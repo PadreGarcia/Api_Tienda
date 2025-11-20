@@ -1,0 +1,74 @@
+spring:
+  application:
+    name: api_tienda
+
+  # Perfil por defecto: H2
+  profiles:
+    active: h2
+
+  # Configuración JPA común
+  jpa:
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    hibernate:
+      ddl-auto: update
+
+# Configuración de logging
+logging:
+  level:
+    root: INFO
+    com.padre.api_tienda: DEBUG
+    org.springframework.web: INFO
+    org.hibernate: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+# Configuración de Swagger/OpenAPI
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    enabled: true
+
+---
+# Perfil H2 (desarrollo)
+spring:
+  config:
+    activate:
+      on-profile: h2
+      
+  datasource:
+    url: jdbc:h2:mem:tiendadb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: 
+    
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+      
+  jpa:
+    database-platform: org.hibernate.dialect.H2Dialect
+
+---
+# Perfil MySQL (producción)
+spring:
+  config:
+    activate:
+      on-profile: mysql
+      
+  datasource:
+    url: jdbc:mysql://localhost:3306/tiendadb?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: root
+    
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
