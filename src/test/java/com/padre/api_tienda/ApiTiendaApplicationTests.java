@@ -1,0 +1,13 @@
+package com.padre.api_tienda;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+
+@SpringBootTest
+class ApiTiendaApplicationTests {
+
+    @Test
+    void contextLoads() {
+        // Test that the application context loads successfully
+    }
+}
