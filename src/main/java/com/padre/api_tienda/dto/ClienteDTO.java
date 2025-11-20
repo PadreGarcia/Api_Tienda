@@ -27,7 +27,7 @@ public class ClienteDTO {
     @Size(max = 100, message = "El email no puede exceder 100 caracteres")
     private String email;
 
-    @Pattern(regexp = "^[0-9]{0,20}$", message = "El teléfono debe contener solo números y máximo 20 dígitos")
+    @Pattern(regexp = "^$|^[0-9]{1,20}$", message = "El teléfono debe contener solo números y máximo 20 dígitos")
     private String telefono;
 
     @Size(max = 200, message = "La dirección no puede exceder 200 caracteres")
@@ -36,7 +36,7 @@ public class ClienteDTO {
     @Size(max = 50, message = "La ciudad no puede exceder 50 caracteres")
     private String ciudad;
 
-    @Pattern(regexp = "^[0-9]{0,10}$", message = "El código postal debe contener solo números y máximo 10 dígitos")
+    @Pattern(regexp = "^$|^[0-9]{1,10}$", message = "El código postal debe contener solo números y máximo 10 dígitos")
     private String codigoPostal;
 
     private LocalDateTime fechaRegistro;
